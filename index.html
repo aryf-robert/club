@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI & Innovation Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a student club website, confident and welcoming, whole from nav to footer
+   IDEA a lab poster on the club noticeboard: the club drawn as a neural network that turns curiosity into shipped projects
+   PICTURE a full-width network diagram in the hero, a magenta signal travelling one route from input to output
+   COLOUR oxford blue #0b1f4b band, white ground, magenta #e0115f accent, sky #8fb4ff for wiring; night #070f26
+   TYPE Red Hat Display 900 for titles + Red Hat Text for body
+   LAYOUT laptop: title and meeting facts across the top, network full width beneath; phone: title, network, facts, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0e1630,#e6eaf5);--mute:light-dark(#47527a,#a6b0cc);--panel:light-dark(#eef1f8,#0e1938);--line:light-dark(#d6dcea,#22305a);--mag:light-dark(#d10f58,#ff4f8f);--navy:#0b1f4b;--sky:#8fb4ff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:900}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--mute);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--mag);color:#fff}
+.btn.pri:hover{background:color-mix(in srgb,var(--mag) 85%,#000)}
+.btn.sec{border-color:currentColor;background:transparent;color:inherit}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.chip:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;border-bottom:1px solid #ffffff1f}
+.nav{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Red Hat Display",sans-serif;font-weight:900;font-size:18px;white-space:nowrap}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;color:#dbe4ff}
+.links a:hover{background:#ffffff14;color:#fff}
+.links a.join{background:var(--mag);color:#fff;font-weight:700}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:900}
+.hero .lede{color:#c9d5f5}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:grid;gap:0;border-top:1px solid #ffffff2e}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #ffffff2e}
+.facts dt{color:#a9b8e3}
+.facts dd{margin:0;font-weight:700;text-align:right}
+.fig{position:relative;height:380px;margin-top:36px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:"Red Hat Text",sans-serif;paint-order:stroke;stroke:var(--navy);stroke-width:4px}
+
+/* about */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.three p{color:var(--mute);margin-top:8px}
+.ico{width:48px;height:48px;margin-bottom:14px}
+
+/* programs */
+.prog{background:var(--panel)}
+.plist{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.pitem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:22px 0;border-top:1px solid var(--line)}
+.pitem .when{grid-row:span 2;font-family:"Red Hat Display",sans-serif;font-weight:900;font-size:15px;color:var(--mag);width:6.5em;padding-top:3px}
+.pitem p{color:var(--mute)}
+
+/* events */
+.ehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Red Hat Text",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.elist{list-style:none;margin:28px 0 0;padding:0}
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:6px 28px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.ev:last-child{border-bottom:1px solid var(--line)}
+.date{font-family:"Red Hat Display",sans-serif;line-height:1}
+.date b{display:block;font-size:44px;font-weight:900}
+.date span{font-size:14px;color:var(--mute);white-space:nowrap}
+.ev p{color:var(--mute);margin-top:6px;max-width:65ch}
+.meta{font-size:14px;color:var(--mute);text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--panel);color:var(--ink);margin-bottom:6px}
+.ev.next{background:linear-gradient(90deg,color-mix(in srgb,var(--mag) 9%,transparent),transparent 70%)}
+.ev.next .date b{color:var(--mag)}
+.nextflag{color:var(--mag);font-weight:700;font-size:14px;margin-left:8px}
+.empty{padding:24px 0;color:var(--mute)}
+
+/* projects */
+.proj{background:var(--navy);color:#fff}
+.proj .lede{color:#c9d5f5}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.pcard{background:#ffffff0d;border:1px solid #ffffff24;border-radius:14px;padding:24px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px}
+.pcard p{color:#c9d5f5;margin-top:6px}
+.pcard small{display:block;margin-top:10px;color:#9fb0dd;font-size:14px}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.proj .note{color:#9fb0dd}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-top:32px}
+.person{display:flex;gap:16px;align-items:center}
+.av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:900 18px "Red Hat Display",sans-serif;color:#fff}
+.person span{display:block;color:var(--mute);font-size:15px}
+
+/* join */
+.join{background:var(--panel)}
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.steps{margin:24px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:12px 0}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--mag);color:#fff;display:grid;place-items:center;font:900 16px "Red Hat Display",sans-serif}
+form{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+label,legend{font-weight:700;font-size:15px}
+.field{display:grid;gap:6px}
+input[type=text],input[type=email],select{font:16px "Red Hat Text",sans-serif;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+fieldset{border:0;padding:0;margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.checks label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-weight:500;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--mag)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.err{color:var(--mag);font-size:14px;min-height:1em}
+.done{border:1.5px solid var(--mag);border-radius:12px;padding:16px;display:none}
+.done.show{display:block}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0;list-style-position:outside}
+details p{color:var(--mute);padding-bottom:16px;max-width:65ch}
+
+footer{background:var(--navy);color:#c9d5f5}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer h3{color:#fff;margin-bottom:10px;font-size:18px}
+footer a{color:#fff}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.fine{margin-top:36px;padding-top:20px;border-top:1px solid #ffffff24;font-size:14px;color:#9fb0dd}
+
+@media(max-width:900px){.hgrid,.jgrid,.faq{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:720px){.links a:not(.join){display:none}.plist,.pgrid{grid-template-columns:minmax(0,1fr)}.fig{height:300px}}
+@media(max-width:600px){.team{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.ev{grid-template-columns:5.5em minmax(0,1fr)}.ev .meta{grid-column:2;text-align:left}.date b{font-size:36px}.pcard{grid-template-columns:minmax(0,1fr)}.hero .facts{order:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g stroke="#8fb4ff" stroke-width="1.6"><path d="M6 8 15 15 6 22M15 15h9"/></g><circle cx="6" cy="8" r="3.4" fill="#0b1f4b" stroke="#8fb4ff" stroke-width="1.6"/><circle cx="6" cy="22" r="3.4" fill="#0b1f4b" stroke="#8fb4ff" stroke-width="1.6"/><circle cx="15" cy="15" r="3.8" fill="#e0115f"/><circle cx="24" cy="15" r="3.4" fill="#fff"/></svg>
+      AI &amp; Innovation Club
+    </a>
+    <div class="links">
+      <a href="#about">About</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#projects">Projects</a><a href="#team">Team</a><a href="#faq">FAQ</a><a class="join" href="#join">Join</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="hgrid">
+      <div>
+        <h1>AI &amp; Innovation Club</h1>
+        <p class="lede">A student club for anyone who wants to build things with AI. Learn the tools in hands-on workshops, form a team at weekly build nights, and show what you made at Demo Day. Every major and every skill level is welcome.</p>
+        <div class="ctas"><a class="btn pri" href="#join">Join the club</a><a class="btn sec" href="#events">See upcoming events</a></div>
+      </div>
+      <dl class="facts">
+        <div><dt>Build nights</dt><dd>Thursdays, 6–8 pm</dd></div>
+        <div><dt>Where</dt><dd>Innovation Lab, Room 204</dd></div>
+        <div><dt>Cost</dt><dd>Free</dd></div>
+        <div><dt>Experience needed</dt><dd>None</dd></div>
+      </dl>
+    </div>
+    <div class="fig" role="img" aria-label="The club drawn as a neural network: curiosity, a problem to solve and any major go in; workshops and build nights are the hidden layers; a shipped project and a team come out."><svg id="net"></svg></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>Learn it by building it</h2>
+    <p class="lede">We are a student-run community that treats AI as a tool for making things, not a buzzword. Each semester members pick a real problem, often one on campus, and work in small teams to build something people can use.</p>
+    <div class="three">
+      <div>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="24" rx="3" fill="#0b1f4b"/><rect x="9" y="13" width="30" height="18" fill="#8fb4ff"/><path d="M14 22h8M14 26h14" stroke="#0b1f4b" stroke-width="2.5"/><path d="M2 38h44" stroke="#e0115f" stroke-width="4" stroke-linecap="round"/></svg>
+        <h3>Hands-on from week one</h3>
+        <p>Every session ends with something working on your laptop. Slides are short; code and experiments are long.</p>
+      </div>
+      <div>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="18" r="8" fill="#0b1f4b"/><circle cx="32" cy="18" r="8" fill="#e0115f"/><path d="M4 42c0-8 6-12 12-12s12 4 12 12M20 42c0-8 6-12 12-12s12 4 12 12" fill="none" stroke="#8fb4ff" stroke-width="4"/></svg>
+        <h3>Teams across majors</h3>
+        <p>The best projects pair a coder with a designer, a biologist or a business student who knows the problem well.</p>
+      </div>
+      <div>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 14v20L24 44 6 34V14z" fill="#0b1f4b"/><path d="M24 4v40M6 14l18 10 18-10" stroke="#8fb4ff" stroke-width="2" fill="none"/><circle cx="24" cy="24" r="5" fill="#e0115f"/></svg>
+        <h3>Responsible by default</h3>
+        <p>We talk about bias, privacy and who a tool might harm before we ship it, and every project writes a short impact note.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band prog" id="programs">
+  <div class="wrap">
+    <h2>What we do each semester</h2>
+    <div class="plist">
+      <div class="pitem"><span class="when">Weekly</span><h3>Build nights</h3><p>Two hours of focused team time with mentors on hand to unblock you. Pizza on the first Thursday of the month.</p></div>
+      <div class="pitem"><span class="when">Every 2 weeks</span><h3>Workshops</h3><p>Prompting and evaluating language models, building a retrieval app, training a small vision model, deploying to the web.</p></div>
+      <div class="pitem"><span class="when">Monthly</span><h3>Paper and podcast club</h3><p>One accessible paper or talk, read ahead and discussed over coffee. No maths background assumed.</p></div>
+      <div class="pitem"><span class="when">Once a term</span><h3>24-hour hackathon</h3><p>Open to every student. Themed challenges, mentors from local companies and prizes for the most useful build.</p></div>
+      <div class="pitem"><span class="when">Ongoing</span><h3>Mentor matching</h3><p>Newer members pair with an experienced student or alumni mentor for check-ins through the term.</p></div>
+      <div class="pitem"><span class="when">End of term</span><h3>Demo Day</h3><p>Every team shows its project to students, faculty and guests. Bring friends; it is the best night of the year.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="events">
+  <div class="wrap">
+    <div class="ehead">
+      <h2>Upcoming events</h2>
+      <div class="chips" id="chips" role="group" aria-label="Filter events"></div>
+    </div>
+    <ol class="elist" id="elist"></ol>
+    <p class="note">Dates, rooms and project details on this page are sample content.</p>
+  </div>
+</section>
+
+<section class="band proj" id="projects">
+  <div class="wrap">
+    <h2>Projects members are building</h2>
+    <p class="lede">Teams form at the start of each term around a problem someone cares about. Here are the kinds of projects that come out of a semester.</p>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="note">Example projects, shown to illustrate the program.</p>
+  </div>
+</section>
+
+<section class="band" id="team">
+  <div class="wrap">
+    <h2>Officers</h2>
+    <p class="lede">The club is run by students, elected each spring. Want to help? Committee roles open to any member after their first term.</p>
+    <div class="team" id="tgrid"></div>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="wrap jgrid">
+    <div>
+      <h2>Join the club</h2>
+      <p class="lede">Membership is free and open to every student. Sign up and we will add you to the mailing list and the club chat.</p>
+      <ol class="steps">
+        <li><div><h3>Sign up here</h3><p class="lede" style="margin-top:4px">Takes a minute. Tell us what you want to learn.</p></div></li>
+        <li><div><h3>Come to a build night</h3><p class="lede" style="margin-top:4px">Any Thursday works. Bring a laptop if you have one; we can lend one if not.</p></div></li>
+        <li><div><h3>Find your team</h3><p class="lede" style="margin-top:4px">Pitch an idea or join one at the kickoff, then build through the term.</p></div></li>
+      </ol>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <div class="field"><label for="fname">Name</label><input id="fname" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="femail">Student email</label><input id="femail" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="fyear">Year</label><select id="fyear"><option>First year</option><option>Second year</option><option>Third year</option><option>Fourth year</option><option>Graduate student</option></select></div>
+        <div class="field"><label for="flevel">Experience with code</label><select id="flevel"><option>None yet</option><option>A little</option><option>Comfortable</option><option>Very experienced</option></select></div>
+      </div>
+      <fieldset><legend>I am interested in</legend>
+        <div class="checks" id="checks"></div>
+      </fieldset>
+      <p class="err" id="err" aria-live="polite"></p>
+      <div><button class="btn pri" type="submit">Sign me up</button></div>
+      <div class="done" id="done" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <div>
+      <details open><summary>Do I need to know how to code?</summary><p>No. About half our members started with no coding experience. Workshops start from the basics, and plenty of team roles are about design, research, testing and presenting.</p></details>
+      <details><summary>How much time does it take?</summary><p>Most members come to the Thursday build night and one workshop every two weeks, about three to four hours a week. Come when you can; nothing is mandatory.</p></details>
+      <details><summary>Do I need my own laptop or paid AI tools?</summary><p>A laptop helps, and the club can lend one for sessions. We use free tiers and open-source models, and the club covers any shared credits a team project needs.</p></details>
+      <details><summary>Can I join mid-semester?</summary><p>Yes. Come to any build night and we will introduce you to a team that has room, or help you start your own.</p></details>
+      <details><summary>Can my company or lab work with the club?</summary><p>We welcome mentors, guest speakers, hackathon sponsors and real problems for teams to tackle. Email the partnerships lead at the address below.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h3>AI &amp; Innovation Club</h3><p>A student-run club for learning and building with artificial intelligence. Open to every student, every major.</p></div>
+      <div><h3>Contact</h3><ul><li>aiclub@example.edu</li><li>Innovation Lab, Room 204</li><li>Thursdays, 6–8 pm</li></ul></div>
+      <div><h3>On this page</h3><ul><li><a href="#events">Events</a></li><li><a href="#projects">Projects</a></li><li><a href="#join">Join</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    </div>
+    <p class="fine">Contact details shown are placeholders. Built by the AI &amp; Innovation Club.</p>
+  </div>
+</footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- network picture ---------- */
+const s = document.getElementById('net');
+const layers = [
+  {h:'You bring', short:'Bring', n:['Curiosity','A problem to solve','Any major']},
+  {h:'Workshops', short:'Learn', n:[0,0,0,0]},
+  {h:'Build nights', short:'Build', n:[0,0,0,0]},
+  {h:'You leave with', short:'Leave with', n:['A shipped project','A team']}
+];
+const route = [1,2,1,0];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw = () => {
+  const W = s.clientWidth, H = s.clientHeight;
+  if (!W || !H) return;
+  const narrow = W < 620;
+  const ml = narrow ? 24 : 170, mr = narrow ? 24 : 170, top = 52, bot = 20;
+  const L = layers.length;
+  const pts = layers.map((l, i) => {
+    const x = ml + i * (W - ml - mr) / (L - 1);
+    return l.n.map((_, j) => [x, top + (j + .5) * (H - top - bot) / l.n.length]);
+  });
+  let g = '';
+  for (let i = 0; i < L - 1; i++) for (const a of pts[i]) for (const b of pts[i + 1])
+    g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#8fb4ff" stroke-opacity=".28" stroke-width="1.2"/>`;
+  const rp = route.map((j, i) => pts[i][j]);
+  const d = 'M' + rp.map(p => p.join(' ')).join(' L');
+  g += `<path id="rt" d="${d}" fill="none" stroke="#e0115f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const r = narrow ? 9 : 13;
+  pts.forEach((col, i) => col.forEach((p, j) => {
+    const on = route[i] === j;
+    g += `<circle cx="${p[0]+2}" cy="${p[1]+3}" r="${r}" fill="#050f2a" opacity=".6"/>`;
+    g += `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${on ? '#e0115f' : '#14306e'}" stroke="${on ? '#ff8ab4' : '#8fb4ff'}" stroke-width="2"/>`;
+    g += `<circle cx="${p[0]-r*.35}" cy="${p[1]-r*.35}" r="${r*.28}" fill="#fff" opacity=".55"/>`;
+    const lab = layers[i].n[j];
+    if (!narrow && typeof lab === 'string') {
+      const left = i === 0;
+      g += `<text x="${p[0] + (left ? -r - 12 : r + 12)}" y="${p[1] + 5}" text-anchor="${left ? 'end' : 'start'}" fill="#fff" font-size="15" font-weight="${on ? 700 : 400}">${esc(lab)}</text>`;
+    }
+  }));
+  layers.forEach((l, i) => {
+    const x = pts[i][0][0];
+    const anchor = i === 0 ? 'start' : i === L - 1 ? 'end' : 'middle';
+    const dx = i === 0 ? -r : i === L - 1 ? r : 0;
+    g += `<text x="${x + dx}" y="22" text-anchor="${anchor}" fill="#a9b8e3" font-size="14" font-weight="700">${esc(narrow ? l.short : l.h)}</text>`;
+  });
+  if (!still) g += `<circle r="${r*.55}" fill="#fff"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#rt"/></animateMotion></circle>`;
+  s.innerHTML = g;
+};
+const netRO = new ResizeObserver(draw);
+netRO.observe(s);
+
+/* ---------- events ---------- */
+const events = [
+  {d:'2026-12-10', t:'6:00 pm', tag:'Showcase', title:'End-of-term showcase', where:'Innovation Lab, Room 204', text:'Fall teams demo what they built this term. Open to everyone, with snacks and a vote for the people’s choice award.'},
+  {d:'2027-01-21', t:'6:00 pm', tag:'Social', title:'Spring kickoff and team matching', where:'Student Union, Hall B', text:'Meet the club, hear project pitches and find a team. New members especially welcome.'},
+  {d:'2027-01-28', t:'6:00 pm', tag:'Workshop', title:'Prompting and evaluating language models', where:'Innovation Lab, Room 204', text:'Write prompts that hold up, then measure them with a small test set instead of guessing.'},
+  {d:'2027-02-11', t:'6:00 pm', tag:'Workshop', title:'Build a retrieval app over your own notes', where:'Innovation Lab, Room 204', text:'Turn a folder of documents into a question-answering tool, and learn where it fails.'},
+  {d:'2027-02-27', t:'10:00 am', tag:'Hackathon', title:'24-hour campus hackathon', where:'Engineering Atrium', text:'Theme announced at the opening. Teams of up to four; meals provided. Registration opens in January.'},
+  {d:'2027-03-04', t:'6:00 pm', tag:'Talk', title:'Paper club: how image models learn', where:'Library, Seminar Room 3', text:'A gentle walk through one landmark paper, with diagrams instead of equations.'},
+  {d:'2027-03-18', t:'6:00 pm', tag:'Talk', title:'Roundtable: AI, privacy and campus life', where:'Student Union, Hall B', text:'Students and faculty discuss where AI tools help and where they cross a line.'},
+  {d:'2027-04-08', t:'6:00 pm', tag:'Workshop', title:'Ship it: deploying your project to the web', where:'Innovation Lab, Room 204', text:'Get your project online with a public link before Demo Day.'},
+  {d:'2027-04-22', t:'5:30 pm', tag:'Showcase', title:'Spring Demo Day', where:'Engineering Atrium', text:'Every spring team presents. Guests from local companies and research labs attend.'}
+];
+const parse = str => { const [y, m, dd] = str.split('-').map(Number); return new Date(y, m - 1, dd); };
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const upcoming = events.filter(e => parse(e.d) >= today);
+const tags = ['All', ...new Set(upcoming.map(e => e.tag))];
+let filter = 'All';
+const chips = document.getElementById('chips');
+const elist = document.getElementById('elist');
+const renderEvents = () => {
+  chips.innerHTML = tags.map(t => `<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${t === filter}">${esc(t)}</button>`).join('');
+  const shown = upcoming.filter(e => filter === 'All' || e.tag === filter);
+  const nextD = upcoming[0] && upcoming[0].d;
+  elist.innerHTML = shown.length ? shown.map(e => {
+    const dt = parse(e.d);
+    const wd = dt.toLocaleDateString('en-US', {weekday:'short'});
+    const mo = dt.toLocaleDateString('en-US', {month:'short', year:'numeric'});
+    const isNext = e.d === nextD;
+    return `<li class="ev${isNext ? ' next' : ''}"><div class="date"><b>${dt.getDate()}</b><span>${wd}, ${mo}</span></div>
+      <div><span class="tag">${esc(e.tag)}</span>${isNext ? '<span class="nextflag">Next up</span>' : ''}<h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div>
+      <div class="meta">${esc(e.t)}<br>${esc(e.where)}</div></li>`;
+  }).join('') : '<li class="empty">No upcoming events of this kind yet. Check back soon.</li>';
+};
+chips.addEventListener('click', ev => { const b = ev.target.closest('.chip'); if (!b) return; filter = b.dataset.t; renderEvents(); });
+renderEvents();
+
+/* ---------- projects ---------- */
+const projects = [
+  {title:'Study buddy for intro chemistry', text:'A tutor that quizzes students on lecture notes and explains wrong answers step by step.', stack:'Language model, retrieval, web app', shape:'flask'},
+  {title:'Dining hall crowd forecast', text:'Predicts how busy each dining hall will be in the next hour from past swipe counts.', stack:'Time-series model, dashboard', shape:'chart'},
+  {title:'Sign alphabet trainer', text:'Uses a laptop camera to give feedback while learners practise fingerspelling.', stack:'Hand-pose model, browser', shape:'hand'},
+  {title:'Accessible lecture captions', text:'Live captions with course-specific vocabulary, plus a searchable transcript after class.', stack:'Speech recognition, custom vocabulary', shape:'wave'}
+];
+const art = {
+  flask:'<path d="M26 8h20M30 8v18L14 58a6 6 0 0 0 5 8h34a6 6 0 0 0 5-8L42 26V8" fill="#14306e" stroke="#8fb4ff" stroke-width="3"/><path d="M19 52h34l4 8a3 3 0 0 1-3 4H18a3 3 0 0 1-3-4z" fill="#e0115f"/>',
+  chart:'<rect x="8" y="40" width="12" height="24" rx="2" fill="#14306e" stroke="#8fb4ff" stroke-width="2"/><rect x="26" y="26" width="12" height="38" rx="2" fill="#14306e" stroke="#8fb4ff" stroke-width="2"/><rect x="44" y="12" width="12" height="52" rx="2" fill="#e0115f"/>',
+  hand:'<path d="M22 64V30a5 5 0 0 1 10 0v-14a5 5 0 0 1 10 0v14a5 5 0 0 1 10 0v24c0 6-5 10-11 10z" fill="#14306e" stroke="#8fb4ff" stroke-width="3"/><circle cx="37" cy="14" r="5" fill="#e0115f"/>',
+  wave:'<path d="M6 36h8l5-16 8 32 8-40 8 44 6-24 5 4h12" fill="none" stroke="#8fb4ff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="35" cy="12" r="5" fill="#e0115f"/>'
+};
+document.getElementById('pgrid').innerHTML = projects.map(p => `<article class="pcard"><svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">${art[p.shape]}</svg><div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><small>Built with: ${esc(p.stack)}</small></div></article>`).join('');
+
+/* ---------- officers ---------- */
+const team = [
+  ['Maya Okafor','President'],['Daniel Reyes','Vice president'],['Priya Natarajan','Workshops lead'],
+  ['Sam Whitfield','Projects lead'],['Lena Kowalski','Outreach and partnerships'],['Jordan Lee','Treasurer']
+];
+const hues = ['#e0115f','#1f4fd1','#0b1f4b','#7a2bd1','#0f7c6e','#c2410c'];
+document.getElementById('tgrid').innerHTML = team.map(([n, r], i) => `<div class="person"><div class="av" style="background:${hues[i % hues.length]}">${esc(n.split(' ').map(w => w[0]).join(''))}</div><div><h3>${esc(n)}</h3><span>${esc(r)}</span></div></div>`).join('');
+const tnote = document.createElement('p'); tnote.className = 'note'; tnote.textContent = 'Officer names are sample content.';
+document.getElementById('tgrid').after(tnote);
+
+/* ---------- join form ---------- */
+const interests = ['Language models','Computer vision','Data science','Robotics','AI ethics','Design and product'];
+document.getElementById('checks').innerHTML = interests.map((t, i) => `<label for="int${i}"><input type="checkbox" id="int${i}" value="${esc(t)}">${esc(t)}</label>`).join('');
+const form = document.getElementById('form'), err = document.getElementById('err'), done = document.getElementById('done');
+form.addEventListener('submit', ev => {
+  ev.preventDefault();
+  const name = document.getElementById('fname').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  if (!name) { err.textContent = 'Please add your name.'; document.getElementById('fname').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; document.getElementById('femail').focus(); return; }
+  err.textContent = '';
+  const picked = [...form.querySelectorAll('#checks input:checked')].map(c => c.value);
+  done.textContent = `Thanks, ${name.split(' ')[0]}! This page isn't connected to a sign-up list yet, so nothing was sent. Once it is, the welcome email will go to ${email}` + (picked.length ? ` and we'll point you to sessions on ${picked.join(', ').toLowerCase()}.` : '.');
+  done.classList.add('show');
+});
+}
+</script>
+</body>
+</html>

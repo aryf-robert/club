@@ -14,7 +14,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const draw = () => {
   const W = s.clientWidth, H = s.clientHeight;
   if (!W || !H) return;
-  const narrow = W < 620;
+  const narrow = W < 560;
   const ml = narrow ? 24 : 170, mr = narrow ? 24 : 170, top = 52, bot = 20;
   const L = layers.length;
   const pts = layers.map((l, i) => {
@@ -43,7 +43,7 @@ const draw = () => {
     const x = pts[i][0][0];
     const anchor = i === 0 ? 'start' : i === L - 1 ? 'end' : 'middle';
     const dx = i === 0 ? -r : i === L - 1 ? r : 0;
-    g += `<text x="${x + dx}" y="22" text-anchor="${anchor}" fill="#a9b8e3" font-size="14" font-weight="700">${esc(narrow ? l.short : l.h)}</text>`;
+    g += `<text x="${x + dx}" y="22" text-anchor="${anchor}" fill="#a9b8e3" font-size="14" font-weight="700">${esc(W < 820 ? l.short : l.h)}</text>`;
   });
   if (!still) g += `<circle r="${r*.55}" fill="#fff"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#rt"/></animateMotion></circle>`;
   s.innerHTML = g;

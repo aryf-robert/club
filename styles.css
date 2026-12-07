@@ -1,10 +1,10 @@
 /* VOICE occasion: a student club website, confident and welcoming, whole from nav to footer
    IDEA a lab poster on the club noticeboard: the club drawn as a neural network that turns curiosity into shipped projects
    PICTURE a full-width network diagram in the hero, a magenta signal travelling one route from input to output
-   COLOUR oxford blue #0b1f4b band, white ground, magenta #e0115f accent, sky #8fb4ff for wiring; night #070f26
+   COLOUR oxford blue #0b1f4b band, pale blue #e6efff ground, magenta #e0115f accent, sky #8fb4ff for wiring; night #070f26
    TYPE Red Hat Display 900 for titles + Red Hat Text for body
    LAYOUT laptop: title and meeting facts across the top, network full width beneath; phone: title, network, facts, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0e1630,#e6eaf5);--mute:light-dark(#47527a,#a6b0cc);--panel:light-dark(#eef1f8,#0e1938);--line:light-dark(#d6dcea,#22305a);--mag:light-dark(#d10f58,#ff4f8f);--navy:#0b1f4b;--sky:#8fb4ff}
+:root{color-scheme:light dark;--bg:light-dark(#e6efff,#081638);--ink:light-dark(#0e1630,#e6eaf5);--mute:light-dark(#47527a,#a6b0cc);--panel:light-dark(#d3e2fc,#0f2050);--line:light-dark(#b9cdf0,#26386a);--mag:light-dark(#d10f58,#ff4f8f);--navy:#0b1f4b;--sky:#8fb4ff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}

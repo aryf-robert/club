@@ -1,0 +1,9 @@
+{
+  // Cloudflare Worker that serves the club website as static files.
+  "name": "ai-innovation-club",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "single-page-application"
+  }
+}
